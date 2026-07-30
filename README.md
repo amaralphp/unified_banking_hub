@@ -10,6 +10,9 @@
 ![Bradesco](https://img.shields.io/badge/Bradesco-CC092F?logo=bradesco)
 ![Banco do Brasil](https://img.shields.io/badge/Banco%20do%20Brasil-FFC72C?logo=banco-do-brasil)
 ![Resilience4j](https://img.shields.io/badge/Resilience4j-2.2.0-blueviolet)
+![Micrometer](https://img.shields.io/badge/Micrometer-1.13-brightgreen)
+![Prometheus](https://img.shields.io/badge/Prometheus-2.53-E6522C)
+![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-1.37-4A154B?logo=opentelemetry)
 
 **Hub de integração multi-banco para instituições financeiras brasileiras.** Executa pagamentos, consulta saldos e reconcilia transações com Santander, Itaú, Bradesco e Banco do Brasil usando WebFlux reativo, RabbitMQ para eventos e PostgreSQL para persistência.
 
@@ -113,6 +116,10 @@ O Unified Banking Hub unifica a integração com os principais bancos brasileiro
 | Resilience4j | 2.2.0 | Circuit Breaker, Retry, TimeLimiter |
 | Testcontainers | 1.19.8 | Testes de integração |
 | Docker | Compose V2 | Infraestrutura |
+| Prometheus | 2.53 | Métricas e monitoramento |
+| OpenTelemetry | 1.37 | Distributed tracing |
+| Zipkin | 3.4 | Trace visualization |
+| Jaeger | 1.60 | Trace visualization (OTLP) |
 
 ---
 
@@ -298,8 +305,14 @@ mvn verify
 |----------|-----------|
 | `GET /actuator/health` | Health check (PostgreSQL, RabbitMQ) |
 | `GET /actuator/circuitbreakers` | Estados dos circuit breakers |
-| `GET /actuator/metrics` | Métricas de performance |
+| `GET /actuator/retries` | Configurações de retry |
+| `GET /actuator/metrics` | Métricas Micrometer |
+| `GET /actuator/prometheus` | Métricas no formato Prometheus |
 | `GET /actuator/info` | Informações da aplicação |
+
+### Tracing Distribuído
+
+Tracing via OpenTelemetry com exportação para Zipkin e Jaeger.
 
 ---
 
