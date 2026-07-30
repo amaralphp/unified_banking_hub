@@ -1,0 +1,41 @@
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+### IDE ###
+.idea/
+*.iml
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+*.prefs
+*.swp
+*~
+
+### OS ###
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+### Environment ###
+.env
+.env.local
+.env.*.local
+
+### Logs ###
+logs/
+*.log
+heap-dump*.hprof
+
+### Build ###
+build/
+dist/
+*.zip
+*.tar.gz
+
+### Test ###
+test-output/
+
+### Docker ###
+docker-data/
